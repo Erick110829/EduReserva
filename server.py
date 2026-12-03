@@ -3,7 +3,7 @@ server.py - Servidor HTTP que conecta escola_jose_bento_v2.html ao banco SQLite 
 
 Uso:
     python server.py
-    python server.py --host 127.0.0.1 --port 8000 --db escola.db
+    python server.py --host 0.0.0.0 --port 8000 --db escola.db
 """
 from __future__ import annotations
 
@@ -101,7 +101,7 @@ class EscolaHandler(BaseHTTPRequestHandler):
         origin = self.headers.get("Origin")
         if origin and (
             origin == "null"
-            or origin.startswith("http://127.0.0.1")
+            or origin.startswith("http://0.0.0.0")
             or origin.startswith("http://localhost")
         ):
             self.send_header("Access-Control-Allow-Origin", origin)
@@ -382,7 +382,7 @@ class EscolaHandler(BaseHTTPRequestHandler):
 
 def criar_servidor(
     db_path: str | Path = BASE_DIR / "escola.db",
-    host: str = "127.0.0.1",
+    host: str = "0.0.0.0",
     port: int = 8000,
     html_path: str | Path = HTML_PATH,
 ) -> EscolaHTTPServer:
@@ -392,7 +392,7 @@ def criar_servidor(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Servidor web da Gestão Escolar")
-    parser.add_argument("--host", default="0.0.0.0", help="Endereço de escuta (padrão: 127.0.0.1)")
+    parser.add_argument("--host", default="0.0.0.0", help="Endereço de escuta (padrão: 0.0.0.0)")
     parser.add_argument(
         "--port", type=int, default=int(os.environ.get("PORT", 8000))
     )

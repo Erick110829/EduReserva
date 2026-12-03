@@ -50,7 +50,7 @@ class TestIntegracaoCompleta(unittest.TestCase):
             db.semear_equipamentos_padrao()
             db.criar_administrador("Diretora", "admin@escola.local", SENHA)
 
-        self.srv = criar_servidor(db_path=self.db_path, host="127.0.0.1", port=0)
+        self.srv = criar_servidor(db_path=self.db_path, host="0.0.0.0", port=0)
         host, port = self.srv.server_address
         self.base_url = f"http://{host}:{port}"
         self.thread = threading.Thread(target=self.srv.serve_forever, daemon=True)
