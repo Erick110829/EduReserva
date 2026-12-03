@@ -16,6 +16,7 @@ from http import cookies
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
+import os
 
 from escola_db import ErroNegocio, EscolaDB
 
@@ -391,8 +392,10 @@ def criar_servidor(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Servidor web da Gestão Escolar")
-    parser.add_argument("--host", default="127.0.0.1", help="Endereço de escuta (padrão: 127.0.0.1)")
-    parser.add_argument("--port", type=int, default=8000, help="Porta HTTP (padrão: 8000)")
+    parser.add_argument("--host", default="0.0.0.0", help="Endereço de escuta (padrão: 127.0.0.1)")
+    parser.add_argument(
+        "--port", type=int, default=int(os.environ.get("PORT", 8000))
+    )
     parser.add_argument("--db", default=str(BASE_DIR / "escola.db"), help="Caminho do banco SQLite")
     args = parser.parse_args()
 
