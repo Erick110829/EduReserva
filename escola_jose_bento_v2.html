@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestão Escolar | José Bento de Carvalho Filho</title>
+<style>
+:root{--navy:#102b49;--navy2:#173c62;--blue:#3478b9;--sky:#eaf3fb;--ink:#17283b;--muted:#708196;--line:#e1e8f0;--bg:#f4f7fb;--white:#fff;--green:#13845b;--amber:#a66a12;--red:#b33d48;--shadow:0 18px 50px rgba(21,48,78,.09)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer;border:0}
+.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:800;color:#78a8d4}
+.btn{padding:11px 15px;border-radius:11px;font-weight:700;transition:.18s}.btn-primary{background:var(--blue);color:white;box-shadow:0 6px 16px #3478b933}.btn-primary:hover{background:#28679f;transform:translateY(-1px)}.btn-soft{background:#edf3f9;color:var(--navy)}.btn-danger{background:#fff0f1;color:var(--red)}.btn-small{padding:7px 10px;font-size:12px;border-radius:8px}
+.auth{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:#fff}
+.auth-art{background:radial-gradient(circle at 20% 15%,#3e77a7 0,#214d77 35%,#102b49 78%);color:white;padding:clamp(28px,6vw,76px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.auth-art:before,.auth-art:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;width:520px;height:520px;right:-190px;top:15%}.auth-art:after{width:350px;height:350px;right:-100px;top:25%}
+.brand{display:flex;align-items:center;gap:13px;position:relative;z-index:1}.brand-mark{width:48px;height:48px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:25px;border:1px solid #ffffff25}.brand-name{font-weight:800;font-size:14px;line-height:1.35}.brand-sub{font-size:9px;letter-spacing:1.7px;color:#c7d8e8;margin-top:4px}
+.art-copy{position:relative;z-index:1;max-width:520px}.art-copy h1{font-size:clamp(32px,4vw,54px);line-height:1.08;letter-spacing:-1.7px;margin:18px 0}.art-copy p{color:#d5e3f0;line-height:1.7;max-width:440px}.feature-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}.feature-pills span{border:1px solid #ffffff2c;background:#ffffff12;border-radius:30px;padding:9px 12px;font-size:12px;color:#e3edf6}
+.art-foot{position:relative;z-index:1;color:#c2d4e5;font-size:11px}
+.auth-side{display:grid;place-items:center;padding:28px}.auth-card{width:min(430px,100%)}.auth-card h2{font-size:28px;letter-spacing:-.7px;margin:0 0 8px}.auth-card>p{font-size:13px;line-height:1.6;margin:0 0 25px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#f0f4f8;padding:5px;border-radius:12px;margin-bottom:22px}.tabs button{padding:10px;border-radius:9px;background:transparent;color:#64758a;font-size:13px;font-weight:700}.tabs button.active{background:#fff;color:var(--navy);box-shadow:0 2px 8px #1a3a5a12}
+.field{display:grid;gap:7px;margin-bottom:15px}.field label{font-size:12px;font-weight:750;color:#42566d}.field input,.field select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:white;outline:none;color:var(--ink)}.field input:focus,.field select:focus{border-color:#70a5d4;box-shadow:0 0 0 3px #3478b91a}.password-wrap{position:relative}.password-wrap input{padding-right:48px}.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;color:#6d7d8e;padding:7px}
+.auth-submit{width:100%;margin-top:5px}.auth-note{font-size:11px;line-height:1.55;color:#78889a;background:#f4f7fa;padding:12px;border-radius:10px;margin-top:17px}.auth-msg{font-size:12px;margin:12px 0;color:var(--red);min-height:16px}
+.app{min-height:100vh;display:grid;grid-template-columns:258px 1fr}.sidebar{background:linear-gradient(180deg,var(--navy),#0c223b);color:#fff;padding:25px 17px;display:flex;flex-direction:column;gap:30px}.sidebar .brand{padding:0 8px}.sidebar .brand-mark{background:#ffffff16}.nav-label{font-size:9px;letter-spacing:1.6px;color:#91abc4;font-weight:800;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border-radius:10px;background:transparent;color:#c8d7e6;font-size:13px;font-weight:650}.nav button .ico{width:22px;text-align:center;font-size:16px}.nav button.active,.nav button:hover{background:#ffffff19;color:#fff}.side-bottom{margin-top:auto;padding:13px;border:1px solid #ffffff1a;border-radius:12px;color:#b6c9dc;font-size:11px;line-height:1.5}
+.main{padding:30px clamp(18px,3vw,42px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}.page-kicker{font-size:10px;letter-spacing:1.5px;font-weight:800;color:var(--blue)}.topbar h1{font-size:27px;letter-spacing:-.8px;margin:5px 0}.topbar p{font-size:12px;color:var(--muted);margin:0}.user-area{display:flex;align-items:center;gap:10px;background:white;border:1px solid var(--line);padding:8px 10px 8px 8px;border-radius:14px}.avatar{width:36px;height:36px;border-radius:11px;background:var(--sky);display:grid;place-items:center;color:var(--navy);font-weight:800}.user-meta strong{display:block;font-size:12px}.user-meta span{font-size:10px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 20px #173b5c06}.stat{padding:18px}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:#edf4fb;font-size:18px}.stat strong{display:block;font-size:29px;letter-spacing:-1px;margin-top:12px}.stat small{color:var(--muted);font-size:10px}
+.grid-main{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.panel{padding:20px}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px}.panel h2{font-size:16px;margin:0 0 5px}.panel-head p{font-size:11px;color:var(--muted);margin:0}
+.equip-list{display:grid;gap:10px}.equip-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:#f7f9fc;border:1px solid #edf1f5;border-radius:12px}.equip-left{display:flex;align-items:center;gap:11px}.equip-ico{width:38px;height:38px;display:grid;place-items:center;background:#eaf2fa;border-radius:11px;font-size:18px}.equip-left strong{display:block;font-size:12px}.equip-left small{font-size:10px;color:var(--muted)}.quantity{font-weight:800;font-size:16px}.quantity small{font-size:10px;color:var(--muted);font-weight:500}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;min-width:570px}th{text-align:left;color:#7b8a9b;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:11px 8px;border-bottom:1px solid var(--line)}td{padding:13px 8px;border-bottom:1px solid #edf1f5}tr:last-child td{border-bottom:0}.status{display:inline-block;padding:5px 8px;border-radius:30px;background:#e9f7f0;color:#16845b;font-size:10px;font-weight:800}.status-cancel{background:#fff0f1;color:var(--red)}.empty{color:var(--muted);font-size:12px;padding:18px 0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .full{grid-column:1/-1}.stock-actions{display:flex;gap:7px;flex-wrap:wrap}.notice{padding:12px 14px;border-radius:11px;background:#edf5fc;color:#42627f;font-size:11px;line-height:1.55;margin-top:15px}
+.modal-back{position:fixed;inset:0;background:#071a2bb0;display:grid;place-items:center;padding:18px;z-index:5}.modal{background:white;border-radius:17px;padding:22px;width:min(440px,100%);box-shadow:var(--shadow)}.modal h3{margin:0 0 8px}.modal p{font-size:12px;color:var(--muted);margin:0 0 18px}
+@media(max-width:1000px){.auth{grid-template-columns:.85fr 1.15fr}.app{grid-template-columns:220px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}}
+@media(max-width:700px){.auth{grid-template-columns:1fr}.auth-art{min-height:260px;padding:25px}.auth-art .art-copy h1{font-size:30px}.auth-art .art-copy p{font-size:12px}.auth-art .feature-pills{margin-top:14px}.auth-art .art-foot{display:none}.auth-side{padding:28px 20px}.app{grid-template-columns:1fr}.sidebar{padding:13px;gap:13px}.sidebar .brand{padding:0 5px}.nav-label{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:10px;font-size:11px}.side-bottom{display:none}.main{padding:20px 14px}.topbar{align-items:flex-start;flex-direction:column}.user-area{align-self:stretch}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:24px}.panel{padding:15px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
+</style>
+</head>
+<body>
+<section id="auth" class="auth">
+ <div class="auth-art">
+  <div class="brand"><div class="brand-mark">🎓</div><div><div class="brand-name">José Bento de Carvalho Filho</div><div class="brand-sub">GESTÃO DE RECURSOS ESCOLARES</div></div></div>
+  <div class="art-copy"><div class="eyebrow">ORGANIZAÇÃO • TECNOLOGIA • EDUCAÇÃO</div><h1>Os recursos da escola, organizados em um só lugar.</h1><p>Uma plataforma para agendar equipamentos, acompanhar disponibilidades e registrar cada retirada e devolução com praticidade.</p><div class="feature-pills"><span>▦ Reservas inteligentes</span><span>▣ Controle de estoque</span><span>↔ Movimentações</span></div></div>
+  <div class="art-foot">Plataforma interna · Escola José Bento de Carvalho Filho</div>
+ </div>
+ <div class="auth-side"><div class="auth-card">
+  <div class="eyebrow" style="color:var(--blue)">ÁREA RESTRITA</div><h2 id="authTitle">Acesse sua conta</h2><p id="authSubtitle">Entre com seu e-mail e sua senha para continuar.</p>
+  <div class="tabs"><button id="tabLogin" class="active" type="button">Entrar</button><button id="tabRegister" type="button">Criar conta</button></div>
+  <form id="loginForm">
+   <div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" placeholder="voce@escola.com" required></div>
+   <div class="field"><label for="loginPassword">Senha</label><div class="password-wrap"><input id="loginPassword" type="password" placeholder="Digite sua senha" required><button class="eye" type="button" data-eye="loginPassword">◉</button></div></div>
+   <button class="btn btn-primary auth-submit">Entrar no sistema →</button>
+  </form>
+  <form id="registerForm" class="hidden">
+   <div class="field"><label for="regName">Nome completo</label><input id="regName" required placeholder="Seu nome"></div>
+   <div class="field"><label for="regEmail">E-mail</label><input id="regEmail" type="email" required placeholder="voce@escola.com"></div>
+   <div class="field"><label for="regRole">Tipo de conta</label><select id="regRole"><option value="Professor">Professor</option><option value="Coordenador">Coordenador</option></select></div>
+   <div class="field"><label for="regPassword">Criar senha</label><input id="regPassword" type="password" minlength="8" required placeholder="Mínimo de 8 caracteres"></div>
+   <button class="btn btn-primary auth-submit">Solicitar cadastro →</button>
+  </form>
+  <div class="auth-msg" id="authMsg"></div>
+  <div class="auth-note"><strong>Acesso administrativo:</strong> selecione “Entrar” e use o e-mail administrativo cadastrado e a senha inicial fornecida pela direção. Não existe cadastro público de administrador.</div>
+  <div class="small muted" style="text-align:center;margin-top:17px">Acesso exclusivo à comunidade escolar</div>
+ </div></div>
+</section>
+
+<div id="app" class="app hidden">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-mark">🎓</div><div><div class="brand-name">José Bento de Carvalho Filho</div><div class="brand-sub">PAINEL ESCOLAR</div></div></div>
+  <div><div class="nav-label">MENU PRINCIPAL</div><nav class="nav">
+   <button class="active" data-page="overview"><span class="ico">▦</span>Visão geral</button>
+   <button data-page="booking"><span class="ico">＋</span>Nova reserva</button>
+   <button data-page="reservations"><span class="ico">▤</span>Reservas</button>
+   <button data-page="stock" id="navStock"><span class="ico">▣</span>Equipamentos</button>
+   <button data-page="movements"><span class="ico">↔</span>Retirada e devolução</button>
+  </nav></div>
+  <div class="side-bottom">Sistema de organização dos recursos escolares.<br><br><span style="color:#fff">Conectado ao SQLite</span> · Dados persistidos no servidor.</div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div><div class="page-kicker">GESTÃO ESCOLAR</div><h1 id="pageTitle">Visão geral</h1><p id="pageDesc">Acompanhe os recursos e as reservas da escola.</p></div><div class="user-area"><div class="avatar" id="avatar">U</div><div class="user-meta"><strong id="userName">Usuário</strong><span id="userRole">Professor</span></div><button class="btn btn-soft btn-small" id="logout">Sair</button></div></header>
+  <section id="overviewPage">
+   <div class="stats">
+    <div class="stat"><div class="stat-head">Computadores <span class="stat-icon">💻</span></div><strong id="statComputers">12</strong><small>unidades livres hoje*</small></div>
+    <div class="stat"><div class="stat-head">Tablets <span class="stat-icon">📱</span></div><strong id="statTablets">20</strong><small>unidades livres hoje*</small></div>
+    <div class="stat"><div class="stat-head">Data shows <span class="stat-icon">📽️</span></div><strong id="statProjectors">4</strong><small>unidades livres hoje*</small></div>
+    <div class="stat"><div class="stat-head">Reservas <span class="stat-icon">📅</span></div><strong id="statReservations">0</strong><small>registros no sistema</small></div>
+   </div>
+   <div class="grid-main">
+    <div class="panel"><div class="panel-head"><div><h2>Reservas recentes</h2><p>Últimos agendamentos registrados.</p></div><button class="btn btn-soft btn-small" data-goto="reservations">Ver todas</button></div><div id="recentTable"></div></div>
+    <div class="panel"><div class="panel-head"><div><h2>Resumo do estoque</h2><p>Quantidade total cadastrada.</p></div></div><div id="stockSummary" class="equip-list"></div></div>
+   </div>
+   <div class="notice">*Indicadores calculados em tempo real no banco de dados SQLite para o dia de hoje.</div>
+  </section>
+  <section id="bookingPage" class="hidden"><div class="panel" style="max-width:780px"><div class="panel-head"><div><h2>Agendar equipamento</h2><p>A reserva será confirmada automaticamente se houver unidades disponíveis.</p></div></div><form id="bookingForm" class="form-grid">
+   <div class="field full"><label>Equipamento</label><select id="bookEquipment"></select></div>
+   <div class="field"><label>Quantidade</label><input id="bookQuantity" type="number" min="1" value="1" required></div>
+   <div class="field"><label>Data de utilização</label><input id="bookDate" type="date" required></div>
+   <div class="field"><label>Horário inicial</label><input id="bookStart" type="time" required></div>
+   <div class="field"><label>Horário final</label><input id="bookEnd" type="time" required></div>
+   <div class="field full"><label>Finalidade / turma</label><input id="bookPurpose" required placeholder="Ex.: aula de Ciências — 8º ano"></div>
+   <div class="full"><button class="btn btn-primary">Confirmar reserva automaticamente</button></div>
+  </form></div></section>
+  <section id="reservationsPage" class="hidden"><div class="panel"><div class="panel-head"><div><h2>Reservas cadastradas</h2><p>Consulte os agendamentos da escola.</p></div></div><div id="allTable"></div></div></section>
+  <section id="stockPage" class="hidden"><div class="panel"><div class="panel-head"><div><h2>Gerenciar equipamentos</h2><p>Edite quantidades, cadastre materiais e desative itens.</p></div></div>
+   <div id="stockAdminNotice" class="notice">Somente o administrador pode alterar o inventário.</div><div id="stockManage" class="equip-list"></div>
+   <form id="addEquipmentForm" class="form-grid" style="margin-top:22px;padding-top:20px;border-top:1px solid var(--line)">
+    <div class="field"><label>Nome do novo equipamento</label><input id="newEquipmentName" required placeholder="Ex.: Caixa de som"></div>
+    <div class="field"><label>Quantidade inicial</label><input id="newEquipmentQty" type="number" min="0" required placeholder="Ex.: 5"></div>
+    <div class="full"><button class="btn btn-primary">＋ Adicionar equipamento</button></div>
+   </form>
+  </div></section>
+  <section id="movementsPage" class="hidden"><div class="panel"><div class="panel-head"><div><h2>Retirada e devolução</h2><p>Registre a movimentação dos equipamentos reservados.</p></div></div><div id="movementTable"></div></div></section>
+ </main>
+</div>
+<div id="editModal" class="modal-back hidden"><div class="modal"><h3 id="modalTitle">Editar quantidade</h3><p id="modalDesc">Informe a nova quantidade total.</p><div class="field"><label>Quantidade total</label><input id="editQty" type="number" min="0"></div><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn btn-soft" id="cancelEdit">Cancelar</button><button class="btn btn-primary" id="saveEdit">Salvar alteração</button></div></div></div>
+<script>
+const API_BASE = location.protocol === "file:" ? "http://127.0.0.1:8000" : "";
+const TOKEN_KEY = "escola_session_token";
+let stock = [];
+let bookings = [];
+let stats = { livres: {}, total_reservas: 0, reservas_ativas: 0 };
+let current = null, editingId = null, authMode = "login";
+
+const $ = id => document.getElementById(id);
+const safe = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtDate = s => String(s || "").split("-").reverse().join("/");
+const hojeLocal = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+async function api(path, options = {}) {
+  const headers = Object.assign({ "Content-Type": "application/json" }, options.headers || {});
+  if (location.protocol === "file:") {
+    const token = sessionStorage.getItem(TOKEN_KEY);
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+  }
+  let res;
+  try {
+    res = await fetch(API_BASE + path, {
+      method: options.method || "GET",
+      credentials: "same-origin",
+      headers,
+      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    });
+  } catch {
+    throw new Error("Não foi possível conectar ao servidor Python. Execute 'python server.py' e acesse http://127.0.0.1:8000");
+  }
+  let data = {};
+  try {
+    data = await res.json();
+  } catch {
+    data = {};
+  }
+  if (!res.ok) {
+    if (res.status === 401 && current && path !== "/api/login" && path !== "/api/sessao") {
+      current = null;
+      sessionStorage.removeItem(TOKEN_KEY);
+      $("app").classList.add("hidden");
+      $("auth").classList.remove("hidden");
+      setMode("login");
+      $("authMsg").style.color = "var(--red)";
+      $("authMsg").textContent = "Sua sessão expirou. Entre novamente.";
+    }
+    throw new Error(data.erro || `Erro na requisição (${res.status}).`);
+  }
+  return data;
+}
+
+function setMode(mode) {
+  authMode = mode;
+  $("loginForm").classList.toggle("hidden", mode !== "login");
+  $("registerForm").classList.toggle("hidden", mode !== "register");
+  $("tabLogin").classList.toggle("active", mode === "login");
+  $("tabRegister").classList.toggle("active", mode === "register");
+  $("authTitle").textContent = mode === "login" ? "Acesse sua conta" : "Criar acesso escolar";
+  $("authSubtitle").textContent = mode === "login"
+    ? "Entre com seu e-mail e sua senha para continuar."
+    : "Cadastros disponíveis apenas para professores e coordenadores.";
+  $("authMsg").style.color = "var(--red)";
+  $("authMsg").textContent = "";
+}
+
+$("tabLogin").onclick = () => setMode("login");
+$("tabRegister").onclick = () => setMode("register");
+document.querySelectorAll("[data-eye]").forEach(b => b.onclick = () => {
+  const i = $(b.dataset.eye);
+  i.type = i.type === "password" ? "text" : "password";
+});
+
+$("registerForm").onsubmit = async e => {
+  e.preventDefault();
+  $("authMsg").style.color = "var(--red)";
+  $("authMsg").textContent = "";
+  try {
+    const res = await api("/api/cadastro", {
+      method: "POST",
+      body: {
+        nome: $("regName").value.trim(),
+        email: $("regEmail").value.trim().toLowerCase(),
+        papel: $("regRole").value,
+        senha: $("regPassword").value,
+      },
+    });
+    const email = $("regEmail").value.trim().toLowerCase();
+    e.target.reset();
+    setMode("login");
+    $("loginEmail").value = email;
+    $("authMsg").style.color = "var(--green)";
+    $("authMsg").textContent = res.mensagem || "Cadastro criado. Agora entre com seu e-mail e senha.";
+  } catch (err) {
+    $("authMsg").style.color = "var(--red)";
+    $("authMsg").textContent = err.message;
+  }
+};
+
+$("loginForm").onsubmit = async e => {
+  e.preventDefault();
+  $("authMsg").style.color = "var(--red)";
+  $("authMsg").textContent = "";
+  try {
+    const res = await api("/api/login", {
+      method: "POST",
+      body: {
+        email: $("loginEmail").value.trim().toLowerCase(),
+        senha: $("loginPassword").value,
+      },
+    });
+    if (location.protocol === "file:" && res.token) {
+      sessionStorage.setItem(TOKEN_KEY, res.token);
+    }
+    current = res.usuario;
+    e.target.reset();
+    await enterApp();
+  } catch (err) {
+    $("authMsg").style.color = "var(--red)";
+    $("authMsg").textContent = err.message;
+  }
+};
+
+async function loadPanel() {
+  const data = await api(`/api/painel?data=${encodeURIComponent(hojeLocal())}`);
+  current = data.usuario;
+  stock = data.equipamentos || [];
+  bookings = data.reservas || [];
+  stats = data.estatisticas || { livres: {}, total_reservas: 0, reservas_ativas: 0 };
+  fillEquipment();
+  render();
+}
+
+async function enterApp() {
+  $("auth").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("userName").textContent = current.nome;
+  $("userRole").textContent = current.papel;
+  $("avatar").textContent = current.nome.slice(0, 1).toUpperCase();
+  const admin = current.papel === "Administrador";
+  $("navStock").classList.toggle("hidden", !admin);
+  $("addEquipmentForm").classList.toggle("hidden", !admin);
+  $("stockAdminNotice").classList.toggle("hidden", admin);
+  await loadPanel();
+  showPage("overview");
+}
+
+$("logout").onclick = async () => {
+  try {
+    await api("/api/logout", { method: "POST" });
+  } catch {
+    // Ignora falha de rede ao sair localmente
+  }
+  current = null;
+  sessionStorage.removeItem(TOKEN_KEY);
+  $("app").classList.add("hidden");
+  $("auth").classList.remove("hidden");
+  $("loginForm").reset();
+  setMode("login");
+};
+
+function showPage(page) {
+  ["overview", "booking", "reservations", "stock", "movements"].forEach(p =>
+    $(p + "Page").classList.toggle("hidden", p !== page)
+  );
+  document.querySelectorAll(".nav button").forEach(b =>
+    b.classList.toggle("active", b.dataset.page === page)
+  );
+  const titles = {
+    overview: ["Visão geral", "Acompanhe os recursos e as reservas da escola."],
+    booking: ["Nova reserva", "Solicite equipamentos para suas atividades."],
+    reservations: ["Reservas", "Consulte os agendamentos registrados."],
+    stock: ["Equipamentos", "Gerencie o inventário da escola."],
+    movements: ["Retirada e devolução", "Acompanhe a movimentação dos materiais."],
+  };
+  $("pageTitle").textContent = titles[page][0];
+  $("pageDesc").textContent = titles[page][1];
+}
+
+document.querySelectorAll("[data-page]").forEach(b => b.onclick = () => showPage(b.dataset.page));
+document.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => showPage(b.dataset.goto));
+
+function fillEquipment() {
+  $("bookEquipment").innerHTML = stock
+    .filter(x => Boolean(x.ativo))
+    .map(x => `<option value="${x.id}">${safe(x.nome)} — ${x.quantidade} no estoque</option>`)
+    .join("");
+}
+
+function makeTable(rows, allowActions = false) {
+  if (!rows.length) return '<div class="empty">Nenhum registro por enquanto.</div>';
+  return `<div class="table-wrap"><table><thead><tr><th>Equipamento</th><th>Data</th><th>Horário</th><th>Qtd.</th><th>Solicitante</th><th>Status</th>${allowActions ? "<th>Ações</th>" : ""}</tr></thead><tbody>${rows.map(r => {
+    const cancelada = r.status === "Cancelada";
+    const podeCancelar = allowActions && !cancelada && !r.retirada_em && current && (current.papel === "Administrador" || r.usuario_id === current.id);
+    return `<tr><td>${safe(r.equipamento)}</td><td>${fmtDate(r.data)}</td><td>${safe(r.inicio)}–${safe(r.fim)}</td><td>${r.quantidade}</td><td>${safe(r.solicitante)}</td><td><span class="status ${cancelada ? "status-cancel" : ""}">${safe(r.status)}</span></td>${allowActions ? `<td>${podeCancelar ? `<button class="btn btn-danger btn-small" onclick="cancelBooking(${r.id})">Cancelar</button>` : '<span class="muted small">—</span>'}</td>` : ""}</tr>`;
+  }).join("")}</tbody></table></div>`;
+}
+
+function render() {
+  const livres = stats.livres || {};
+  $("statComputers").textContent = livres["Computadores"] ?? 0;
+  $("statTablets").textContent = livres["Tablets"] ?? 0;
+  $("statProjectors").textContent = livres["Data show"] ?? 0;
+  $("statReservations").textContent = stats.total_reservas ?? bookings.length;
+  $("recentTable").innerHTML = makeTable(bookings.slice(0, 5), false);
+  $("allTable").innerHTML = makeTable(bookings, true);
+
+  $("stockSummary").innerHTML = stock
+    .filter(x => Boolean(x.ativo))
+    .map(x => `<div class="equip-row"><div class="equip-left"><div class="equip-ico">${safe(x.icone || "📦")}</div><div><strong>${safe(x.nome)}</strong><small>Estoque cadastrado</small></div></div><div class="quantity">${x.quantidade} <small>un.</small></div></div>`)
+    .join("") || '<div class="empty">Nenhum equipamento ativo.</div>';
+
+  $("stockManage").innerHTML = stock.map(x => {
+    const ativo = Boolean(x.ativo);
+    const isAdmin = current && current.papel === "Administrador";
+    return `<div class="equip-row"><div class="equip-left"><div class="equip-ico">${safe(x.icone || "📦")}</div><div><strong>${safe(x.nome)}</strong><small>${ativo ? "Equipamento ativo" : "Equipamento desativado"}</small></div></div><div class="stock-actions">${isAdmin ? `<strong class="quantity">${x.quantidade} un.</strong><button class="btn btn-soft btn-small" onclick="editStock(${x.id})">Editar</button><button class="btn btn-small ${ativo ? "btn-danger" : "btn-soft"}" onclick="toggleStock(${x.id})">${ativo ? "Desativar" : "Ativar"}</button>` : `<strong class="quantity">${x.quantidade} un.</strong>`}</div></div>`;
+  }).join("");
+
+  $("movementTable").innerHTML = bookings.length
+    ? `<div class="table-wrap"><table><thead><tr><th>Equipamento</th><th>Solicitante</th><th>Retirada</th><th>Devolução</th></tr></thead><tbody>${bookings.map(r => {
+      const cancelada = r.status === "Cancelada";
+      const retiradaCol = cancelada
+        ? '<span class="muted small">Cancelada</span>'
+        : r.retirada_em
+          ? "Registrada"
+          : `<button class="btn btn-soft btn-small" onclick="move(${r.id}, 'retirada')">Registrar</button>`;
+      const devolucaoCol = cancelada
+        ? '<span class="muted small">—</span>'
+        : r.devolucao_em
+          ? "Registrada"
+          : r.retirada_em
+            ? `<button class="btn btn-soft btn-small" onclick="move(${r.id}, 'devolucao')">Registrar</button>`
+            : "Aguardando retirada";
+      return `<tr><td>${safe(r.equipamento)} (${r.quantidade})</td><td>${safe(r.solicitante)}</td><td>${retiradaCol}</td><td>${devolucaoCol}</td></tr>`;
+    }).join("")}</tbody></table></div>`
+    : '<div class="empty">As movimentações aparecerão aqui após a primeira reserva.</div>';
+}
+
+window.editStock = id => {
+  if (!current || current.papel !== "Administrador") return;
+  const item = stock.find(x => x.id === id);
+  if (!item) return;
+  editingId = id;
+  $("modalTitle").textContent = "Editar " + item.nome;
+  $("modalDesc").textContent = "Informe a nova quantidade total deste equipamento.";
+  $("editQty").value = item.quantidade;
+  $("editModal").classList.remove("hidden");
+};
+
+window.toggleStock = async id => {
+  if (!current || current.papel !== "Administrador") return;
+  try {
+    await api(`/api/equipamentos/${id}/alternar`, { method: "POST" });
+    await loadPanel();
+  } catch (err) {
+    alert(err.message);
+  }
+};
+
+$("cancelEdit").onclick = () => $("editModal").classList.add("hidden");
+
+$("saveEdit").onclick = async () => {
+  const raw = $("editQty").value.trim();
+  const qty = Number(raw);
+  if (raw === "" || !Number.isInteger(qty) || qty < 0) {
+    return alert("Informe uma quantidade válida.");
+  }
+  try {
+    await api(`/api/equipamentos/${editingId}/quantidade`, {
+      method: "PATCH",
+      body: { quantidade: qty },
+    });
+    $("editModal").classList.add("hidden");
+    await loadPanel();
+  } catch (err) {
+    alert(err.message);
+  }
+};
+
+$("addEquipmentForm").onsubmit = async e => {
+  e.preventDefault();
+  if (!current || current.papel !== "Administrador") return;
+  const raw = $("newEquipmentQty").value.trim();
+  const qty = Number(raw);
+  if (raw === "" || !Number.isInteger(qty) || qty < 0) {
+    return alert("Informe uma quantidade válida.");
+  }
+  try {
+    await api("/api/equipamentos", {
+      method: "POST",
+      body: {
+        nome: $("newEquipmentName").value.trim(),
+        quantidade: qty,
+        icone: "📦",
+      },
+    });
+    e.target.reset();
+    await loadPanel();
+  } catch (err) {
+    alert(err.message);
+  }
+};
+
+$("bookingForm").onsubmit = async e => {
+  e.preventDefault();
+  const rawQtd = $("bookQuantity").value.trim();
+  const qtd = Number(rawQtd);
+  if (rawQtd === "" || !Number.isInteger(qtd) || qtd < 1) {
+    return alert("Informe uma quantidade válida.");
+  }
+  try {
+    await api("/api/reservas", {
+      method: "POST",
+      body: {
+        equipamento_id: Number($("bookEquipment").value),
+        quantidade: qtd,
+        data: $("bookDate").value,
+        inicio: $("bookStart").value,
+        fim: $("bookEnd").value,
+        finalidade: $("bookPurpose").value.trim(),
+      },
+    });
+    e.target.reset();
+    $("bookQuantity").value = 1;
+    await loadPanel();
+    showPage("reservations");
+    alert("Reserva confirmada!");
+  } catch (err) {
+    alert(err.message);
+  }
+};
+
+window.cancelBooking = async id => {
+  try {
+    await api(`/api/reservas/${id}/cancelar`, { method: "POST" });
+    await loadPanel();
+  } catch (err) {
+    alert(err.message);
+  }
+};
+
+window.move = async (id, action) => {
+  try {
+    await api(`/api/reservas/${id}/${action}`, { method: "POST" });
+    await loadPanel();
+  } catch (err) {
+    alert(err.message);
+  }
+};
+
+$("bookDate").min = hojeLocal();
+
+(async function init() {
+  try {
+    const res = await api("/api/sessao");
+    if (res && res.usuario) {
+      current = res.usuario;
+      await enterApp();
+    }
+  } catch {
+    // Sem sessão ativa: permanece na tela de login
+  }
+})();
+</script>
+</body></html>
